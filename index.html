@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="cream-editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <title>正缘特征与恋爱期待自测</title>
+  <style>:root {
+  color-scheme: dark;
+  --bg: #1e1916;
+  --surface: #2a221d;
+  --inset: #231c18;
+  --text: #fbecd7;
+  --muted: #ccb9a6;
+  --accent: #ecc69b;
+  --line: #574337;
+  --button: #ead0ae;
+  --button-text: #291c15;
+  --danger: #ffb1a2;
+  --focus: #ffd7a2;
+  --paper: #f0e3d0;
+  --paper-detail: #e7d6bd;
+  --paper-ink: #30231f;
+  --paper-accent: #884631;
+  --paper-line: #ba9b81;
+  --body: "PingFang SC", "Microsoft YaHei", sans-serif;
+  --display: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+}
+:root[data-theme="cream-editorial"] {
+  color-scheme: light;
+  --bg: #f2ede4;
+  --surface: #fbf6ec;
+  --inset: #f1e8dc;
+  --text: #372a24;
+  --muted: #65574d;
+  --accent: #814c42;
+  --line: #d3c2b2;
+  --button: #694036;
+  --button-text: #fff8ec;
+  --danger: #a02320;
+  --focus: #814c42;
+  --paper: #f4ece0;
+  --paper-detail: #eadecf;
+  --paper-ink: #3c2b26;
+  --paper-accent: #82483d;
+  --paper-line: #b39b8b;
+}
+:root[data-theme="minimal-score"] {
+  color-scheme: light;
+  --bg: #e8eee9;
+  --surface: #f3f7f3;
+  --inset: #e8eeea;
+  --text: #172f27;
+  --muted: #485d52;
+  --accent: #2d6454;
+  --line: #b5c7bb;
+  --button: #245344;
+  --button-text: #f7fff5;
+  --danger: #96201b;
+  --focus: #225f50;
+  --paper: #e7efe9;
+  --paper-detail: #dce8e0;
+  --paper-ink: #193228;
+  --paper-accent: #2d6755;
+  --paper-line: #8fa79b;
+  --display: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  background: radial-gradient(ellipse at 94% -18%, var(--line), transparent 46%), var(--bg);
+  font: 16px/1.65 var(--body);
+}
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, p, button, label { overflow-wrap: anywhere; }
+img { display: block; max-width: 100%; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+
+.site-header, .site-footer, .shell {
+  width: min(calc(100% - 38px), 536px);
+  margin-inline: auto;
+}
+.site-header {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: .09em;
+  font-weight: 550;
+  border-bottom: 1px solid var(--line);
+}
+.edition-mark {
+  width: 11px; height: 13px; flex: none; border: 1px solid var(--accent);
+  background: linear-gradient(145deg, transparent 54%, var(--accent) 55% 59%, transparent 60%);
+}
+#brand { overflow-wrap: anywhere; }
+.shell { flex: 1; padding: 29px 0 39px; }
+.shell[data-view="locked"] { display: grid; align-items: center; padding-block: clamp(24px, 5vh, 58px); }
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  padding: 15px 0 max(19px, env(safe-area-inset-bottom));
+}
+.screen { display: grid; gap: 18px; animation: arrive .27s ease-out both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.hero {
+  position: relative; min-width: 0; isolation: isolate; display: grid; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 3px;
+  box-shadow: 0 14px 48px #1c0b0825;
+}
+.hero-art { height: clamp(126px, 38vw, 199px); position: relative; overflow: hidden; background: var(--inset); }
+.hero-art:has(.palette) { display: grid; align-items: end; padding: 23px 24px 13px; }
+.hero-art > img { width: 100%; height: 100%; object-fit: cover; object-position: center 65%; }
+.hero-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 71%, var(--surface) 100%);
+}
+.hero-heading { display: grid; gap: 14px; padding: 24px clamp(19px, 6vw, 36px) 21px; }
+.hero-art + .hero-heading { padding-top: 14px; }
+.hero-title, .report-title {
+  font: 700 clamp(35px, 9.3vw, 64px)/1.11 var(--display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.hero-heading > .lead { max-width: 32em; }
+.lead { color: var(--muted); font-size: 14px; }
+.meta, .kicker { color: var(--accent); font-size: 12px; letter-spacing: .07em; }
+.meta { font-variant-numeric: tabular-nums; }
+.access {
+  display: grid; gap: 9px; margin: 0 clamp(19px, 6vw, 36px) clamp(24px, 6vw, 36px);
+  padding-top: 17px; border-top: 1px solid var(--line);
+}
+:root[data-theme="cream-editorial"] .hero { border-radius: 21px 21px 8px 8px; }
+:root[data-theme="cream-editorial"] .hero-heading { text-align: center; justify-items: center; }
+:root[data-theme="minimal-score"] .hero { border-radius: 0; border-top: 4px solid var(--accent); box-shadow: none; }
+:root[data-theme="minimal-score"] .hero-title { font-size: clamp(32px, 8.9vw, 58px); }
+
+.card { min-width: 0; display: grid; gap: 13px; padding: 18px; background: var(--surface); border: 1px solid var(--line); }
+.field { display: grid; gap: 7px; }
+.field label { font-size: 13px; font-weight: 630; }
+input[type="text"] {
+  width: 100%; padding: 10px 12px; color: var(--text); background: var(--inset);
+  border: 1px solid var(--line); border-radius: 4px;
+}
+input[type="text"]::placeholder { color: var(--muted); font-size: 14px; }
+.error { color: var(--danger); font-size: 13px; }
+.error:empty { display: none; }
+.primary, .secondary, .choice {
+  min-height: 46px; border: 1px solid var(--line); border-radius: 4px;
+  color: var(--text); background: var(--surface); cursor: pointer; text-align: center;
+  padding: 10px 13px; text-decoration: none;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+.primary { background: var(--button); color: var(--button-text); font-weight: 680; border-color: transparent; }
+.primary:disabled { opacity: .55; cursor: wait; }
+.secondary { color: var(--accent); }
+.choice:hover, .secondary:hover { border-color: var(--accent); }
+.primary:active, .choice:active { transform: translateY(1px); }
+.secondary:disabled { opacity: .58; cursor: default; }
+.progress-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.progress-row .secondary { min-height: 40px; border: 0; background: transparent; padding: 7px 0; font-size: 13px; }
+.counter { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+progress { width: 100%; height: 2px; border: 0; background: var(--line); accent-color: var(--accent); color: var(--accent); }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--accent); }
+progress::-moz-progress-bar { background: var(--accent); }
+.question-heading { margin: clamp(22px, 8svh, 76px) 0 9px; }
+.question {
+  font: 700 clamp(24px, 6vw, 37px)/1.42 var(--display);
+  letter-spacing: -.022em; text-wrap: balance;
+}
+:root[data-theme="cream-editorial"] .question-heading { text-align: center; }
+.choices { display: grid; gap: 9px; }
+.choice { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; line-height: 1.55; }
+.choice[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
+:root[data-theme="cream-editorial"] .choice { border-radius: 11px; }
+:root[data-theme="minimal-score"] .choice { border-radius: 0; border-inline: 0; border-top: 0; }
+.option-index { color: var(--accent); font: 650 12px/1 ui-monospace, monospace; flex: none; }
+.demo-action { justify-self: start; min-height: 40px; padding-inline: 0; border-color: transparent; background: transparent; font-size: 13px; }
+.photo-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photo-choice { display: grid; justify-items: stretch; padding: 7px; gap: 7px; text-align: center; }
+.photo-choice span { font-size: 13px; padding-bottom: 4px; }
+.drape {
+  display: grid; align-items: start; justify-items: center; aspect-ratio: 1 / 1.17;
+  padding: 8px 9px 17%; background: var(--swatch); border-radius: 3px; overflow: hidden;
+}
+.drape img {
+  width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 40%;
+  border-radius: 45% 45% 7% 7% / 28% 28% 6% 6%;
+}
+.photo-input { max-width: 100%; width: 100%; color: var(--muted); padding: 5px 0; font-size: 14px; }
+.photo-input::file-selector-button {
+  padding: 8px 10px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 4px; margin-right: 7px;
+}
+.portrait-preview { max-height: 230px; max-width: 100%; border-radius: 5px; object-fit: contain; }
+
+.report-intro {
+  position: relative; display: grid; gap: 12px; padding: clamp(22px, 7vw, 37px);
+  color: var(--paper-ink); background: radial-gradient(ellipse at 95% 0%, var(--paper-detail), transparent 70%), var(--paper);
+  border: 1px solid var(--paper-line); border-radius: 0 13px 0 0;
+}
+.report-intro::before { content: ""; display: block; height: 1px; width: 38px; margin-bottom: 5px; background: var(--paper-accent); }
+.report-intro .lead { color: var(--paper-ink); }
+.report-intro .kicker, .report-intro .quote { color: var(--paper-accent); }
+.report-title { font-size: clamp(35px, 9vw, 60px); }
+.report-chart { gap: 15px; }
+.report-chart h2, .section-title { font-size: 16px; font-weight: 680; }
+.radar { width: 100%; height: auto; color: var(--accent); display: block; }
+.axis-list { display: grid; gap: 13px; }
+.axis { display: grid; gap: 4px; }
+.axis-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.axis-row strong { color: var(--text); font-size: 13px; }
+.axis-track { height: 3px; background: var(--line); position: relative; margin: 4px 6px 0; }
+.axis-track::after {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+  position: absolute; left: var(--score); top: 50%; transform: translate(-50%, -50%);
+}
+.quote { border-left: 2px solid var(--paper-line); padding: 2px 10px; font: 700 18px/1.55 var(--display); }
+.palette { display: flex; gap: 5px; min-width: 0; width: 100%; }
+.palette > span { flex: 1; min-height: 34px; background: var(--swatch); border: 1px solid #716a62; border-radius: 2px; }
+.hero-art .palette { gap: 6px; }
+.hero-art .palette > span { min-height: 80px; border-radius: 50% 50% 2px 2px / 42% 42% 2px 2px; }
+.tip { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); }
+.tip h3 { font-size: 14px; }
+.tip p { color: var(--muted); font-size: 14px; }
+.poster-img { width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+.controls { display: grid; gap: 9px; }
+@media (min-width: 530px) {
+  .shell { padding-top: 40px; }
+  .card { padding: 23px; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header"><span class="edition-mark" aria-hidden="true"></span><span id="brand">正缘特征与恋爱期待自测</span></header>
+  <main id="app" class="shell"></main>
+  <footer class="site-footer">仅供趣味娱乐与自我探索参考。</footer>
+  <noscript>请允许此网页运行 JavaScript 以完成测试。</noscript>
+  
+  <script type="application/json" id="studio-data">{"accessCode":"5294","chart":"bars","coverHook":"你的正缘什么样，习惯早给过答案","dimensions":[{"high":"一眼动心","id":"spark","label":"心动触点","low":"慢热日久"},{"high":"紧密相伴","id":"closeness","label":"相处浓度","low":"各自留白"},{"high":"事事有谱","id":"certainty","label":"稳妥底色","low":"随性自在"},{"high":"舍得造梦","id":"spending","label":"消费默契","low":"分明理性"},{"high":"当场哄好","id":"warmth","label":"情绪回应","low":"先静再聊"}],"exampleAnswers":"CCCDCADAADADDACABB","id":"love-match-expectation","mode":"quiz","preview":false,"questions":[{"choices":[{"label":"相处两个月后才发现，他把说过的小事全落到了实处","scores":{"certainty":3,"spark":0}},{"label":"第一次见面聊起冷门话题，你抛的梗他接得又准又自然","scores":{"spark":5}},{"label":"聚会散场突然下雨，他不慌不忙把车和伞都安排顺了","scores":{"certainty":2,"spark":2}},{"label":"对方身上有种你很佩服的利落劲儿，聊完只想再约一次","scores":{"spark":4}}],"prompt":"认识一个还不错的新朋友，以下哪个瞬间最容易让你突然起念头？"},{"choices":[{"label":"第一眼有没有眼缘、声音和举止顺不顺眼，没感觉很难硬处","scores":{"spark":5}},{"label":"先别急着下结论，人靠谱、聊着不尴尬，多见几次再看","scores":{"spark":0}},{"label":"他点菜有没有顺手问忌口，细节上能不能照顾到人","scores":{"spark":2,"warmth":2}},{"label":"三观和生活节奏对不对得上，话不投机再好看也算了","scores":{"spark":3}}],"prompt":"别人给你介绍相亲对象，只看第一顿饭的相处，你更在意什么？"},{"choices":[{"label":"从早待到晚，一起买菜做饭、窝着看片、顺手拍一堆日常","scores":{"closeness":5}},{"label":"约一顿晚饭聊聊天，剩下大半天各自回家充电、看书或逛街","scores":{"closeness":0}},{"label":"提前商量好周六去哪逛，周日在家各忙各的也不觉得冷场","scores":{"certainty":2,"closeness":2}},{"label":"不用提前排满，睡到自然醒看心情，想出门就临时起意去溜达","scores":{"closeness":3}}],"prompt":"好不容易盼到周末两天休息，哪种两个人的过法最让你舒服？"},{"choices":[{"label":"早安晚安和午饭吃了什么都想分享，空下来就想刷到对方消息","scores":{"closeness":5}},{"label":"不用刻意报备，忙完睡前打十分钟电话聊聊当天就行","scores":{"closeness":2}},{"label":"白天各自专注干活，有事说事，晚上发几句轻松废话挺好","scores":{"closeness":0}},{"label":"不用每小时回，但忙之前说一声，让我知道你在干嘛就安心","scores":{"certainty":2,"closeness":3}}],"prompt":"工作很忙的一周里，你希望另一半每天和你保持怎样的联系频率？"},{"choices":[{"label":"答应的事从不糊弄，临时改计划也会提前打招呼","scores":{"certainty":5}},{"label":"在他面前不用端着，素颜犯懒、说点傻话也不会觉得丢人","scores":{"certainty":0}},{"label":"不光嘴上说喜欢，朋友圈、朋友局里都坦坦荡荡带着你","scores":{"certainty":4,"closeness":2}},{"label":"尊重你的选择和私人时间，不翻手机也不拿感情压你","scores":{"certainty":2}}],"prompt":"恋爱里，哪种细节最容易让你放下戒心，觉得“好像能处很久”？"},{"choices":[{"label":"提前告诉我时间地点和大概几点回，别让我干等就行","scores":{"certainty":5}},{"label":"顺嘴提一句玩得开心就好，本来各有各的社交圈很正常","scores":{"certainty":0}},{"label":"要是方便顺手带我一起玩，或者途中拍两张照片分享一下","scores":{"certainty":2,"closeness":2}},{"label":"别耽误咱俩原本定好的安排，其余时间他自己安排得明白就行","scores":{"certainty":4}}],"prompt":"对方临时要和朋友出游或聚餐，你心里最希望他怎么沟通？"},{"choices":[{"label":"这顿你付、下顿我付，大差不差就行，算到几毛钱太扫兴","scores":{"spending":3}},{"label":"建个共同小账本或清楚分摊，谁也不占谁便宜，心里最踏实","scores":{"spending":0}},{"label":"平时随意，但节日或纪念日愿意互相买份有点分量的礼物","scores":{"spending":5}},{"label":"按双方收入大致商量着来，日常省着点，把钱留给大件和旅行","scores":{"spending":2}}],"prompt":"两个人稳定下来以后，一起出门吃饭、看电影，哪种付钱方式最顺心？"},{"choices":[{"label":"提前订好想吃很久的餐厅，再配一份他偷偷挑的小惊喜","scores":{"spending":5}},{"label":"直接问我最近缺什么，挑个质感好、天天用得上的实用礼物","scores":{"spending":2}},{"label":"不用花大钱，两个人去吃顿舒服的夜宵、散散步就挺开心","scores":{"spending":3}},{"label":"发个红包或各自给对方放一天假，别把过节变成打卡任务","scores":{"spending":0}}],"prompt":"过生日或纪念日时，以下哪种准备最能戳中你？"},{"choices":[{"label":"先别急着分析对错，抱一下、顺着我吐槽两句把委屈哄顺","scores":{"warmth":5}},{"label":"给我留半小时安静洗个澡放空，等我想开口再认真听","scores":{"warmth":0}},{"label":"递杯温水、点份热饭，等我缓过来一起把卡住的事理清","scores":{"warmth":3}},{"label":"别追着问，陪我下楼买杯奶茶或看部下饭剧，把气压散掉","scores":{"warmth":2}}],"prompt":"加班到很晚、或者受了一肚子委屈回家，你最想对方怎么接住你？"},{"choices":[{"label":"当时就能说清楚最好，哪怕嗓门大点也别冷着脸过夜","scores":{"warmth":5}},{"label":"各自冷静一两小时，等情绪下去了再心平气和复盘","scores":{"warmth":2}},{"label":"谁先服软递个台阶、开句玩笑，事情就翻篇了，别翻旧账","scores":{"warmth":3}},{"label":"先各自回房消化，如果只是习惯差异，说好下次怎么避开就行","scores":{"warmth":0}}],"prompt":"两个人因为一件小事起了分歧、气氛有点僵，你更习惯怎么收场？"},{"choices":[{"label":"什么攻略都不看，到了现场还嫌累、嫌排队、甩脸子","scores":{"certainty":3,"closeness":3}},{"label":"把行程精确到每十分钟，连多坐会儿咖啡馆都要催","scores":{"certainty":0,"closeness":2}},{"label":"一路低头刷手机，拍照敷衍、吃饭也不怎么接话","scores":{"closeness":5}},{"label":"非要全程绑在一起，我想自己逛会儿书店他都不乐意","scores":{"closeness":0}}],"prompt":"计划一次三四天的短途旅行，你更受不了伴侣在途中出现哪种情况？"},{"choices":[{"label":"花自己的钱且不影响生活，人开心、有热爱反而挺加分","scores":{"spending":4}},{"label":"只要别冲动透支、心里有预算，偶尔为喜欢买单完全正常","scores":{"spending":2}},{"label":"如果这东西能一起玩、一起体验，我也愿意凑一份","scores":{"spending":5}},{"label":"平时各自管各自的钱，但涉及大额开支还是习惯讲求性价比","scores":{"spending":0}}],"prompt":"看到对方为了喜欢的小爱好花了一笔不小的钱，你的第一反应多半是？"},{"choices":[{"label":"一开始未必惊艳，但越相处越发现对方脾气稳、人品正","scores":{"spark":0}},{"label":"身上有股鲜活劲儿，一出现就把原本平淡的日子点亮了","scores":{"spark":5}},{"label":"眼界开阔、做事干脆，在某个地方让我真心佩服","scores":{"spark":4}},{"label":"很懂察言观色，在我没开口前就递上那句贴心话","scores":{"spark":2,"warmth":2}}],"prompt":"回想过去让你念念不忘、或者心头一动的人，他们多半有什么共性？"},{"choices":[{"label":"不用画大饼，但能实在聊清楚工作、储蓄和想住的城市","scores":{"certainty":5}},{"label":"先把眼下的日子过舒服，未来的事边走边商量，别太焦虑","scores":{"certainty":0}},{"label":"聊未来时眼里有光，已经把我想去的地方都算进清单里了","scores":{"certainty":3,"spending":2}},{"label":"清楚自己要往哪走，也支持我保留自己的事业和节奏","scores":{"certainty":4}}],"prompt":"聊到未来两三年的生活规划，你最容易被伴侣的哪种态度打动？"},{"choices":[{"label":"发十句回两句，情绪全靠自己消化，像在谈单机恋爱","scores":{"warmth":5}},{"label":"刚想安静待会儿就被追问不停，连缓口气的空档都没有","scores":{"warmth":0}},{"label":"嘴上说得天花乱坠，一遇正事就躲、承诺转头就忘","scores":{"certainty":2,"warmth":2}},{"label":"日子过得一成不变，连偶尔换家新馆子都嫌麻烦费钱","scores":{"spending":3,"warmth":3}}],"prompt":"在一段关系里，如果出现以下小摩擦，哪一种最容易让你慢慢泄气？"},{"choices":[{"label":"一起去菜场买条鱼，回家边做饭边聊今天遇到的奇葩事","scores":{"closeness":4,"spark":1}},{"label":"去新开的街边小馆尝鲜，饭后再顺路逛个夜市或书店","scores":{"closeness":3,"spark":5}},{"label":"各自坐在客厅一角看书或打游戏，脚尖偶尔碰一下就很安心","scores":{"closeness":0,"spark":2}},{"label":"窝在沙发上靠着聊天，把积了一周的想念和小牢骚说完","scores":{"closeness":5,"spark":3}}],"prompt":"如果两个人都空出一个普通的周三晚上，哪种画面最让你觉得“挺好”？"},{"choices":[{"label":"多说点直白的喜欢和夸奖，别让我从沉默里抠糖吃","scores":{"warmth":5}},{"label":"话少点没关系，关键时刻站在我身边、帮我把麻烦解决掉","scores":{"warmth":1}},{"label":"记得住我的喜好，偶尔制造一点不浮夸的小浪漫","scores":{"spending":2,"warmth":4}},{"label":"真诚平视，夸我也是夸到点子上，不搞油腻套路","scores":{"warmth":0}}],"prompt":"当对方表达好感的方式和你想的不太一样时，你更吃哪一套？"},{"choices":[{"label":"外面风雨再大，回家有人托底，事事有商有量","scores":{"certainty":5,"spending":2}},{"label":"像最好的朋友加恋人，轻松、同频、怎么待都不累","scores":{"certainty":0,"spending":3}},{"label":"眼里有热意、手里有牵挂，把平凡日子过出一点甜头","scores":{"certainty":3,"spending":5}},{"label":"各自站得稳，又能并肩往前走，彼此成全不消耗","scores":{"certainty":4,"spending":0}}],"prompt":"如果用一句话形容你心里最想长期走下去的关系，哪句最贴近？"}],"results":[{"descriptor":"事事有交代，遇事能扛半边天","id":"steady-harbor","profile":{"certainty":82,"closeness":55,"spark":28,"spending":34,"warmth":48},"quote":"比起嘴上的热话，我更信实处的安稳。","summary":"你真正看重的不是开头有多轰烈，而是处久之后靠不靠谱。合拍的对象往往情绪稳、答应的事不落空，能在你慌乱时先帮着理清头绪，把生活过得踏实有章法。","tips":[{"text":"多观察对方答应小事后有没有下文、临时改约怎么沟通，这比甜言蜜语更准。","title":"别只看初期热情"},{"text":"务实型伴侣有时不太会猜心思，把你的期待直白说出来，对方反而更容易接住。","title":"主动说出你需要"},{"text":"把规划做稳的同时，偶尔允许一次不按计划走的周末，感情会更有呼吸感。","title":"留一点松弛缝隙"}],"title":"稳妥托底型伴侣"},{"descriptor":"不用端着讨好，待在一起就放松","id":"easy-companion","profile":{"certainty":26,"closeness":32,"spark":54,"spending":48,"warmth":38},"quote":"最好的状态，是在你面前不用端着。","summary":"你在关系里最怕紧绷和查岗，合拍的人更像默契极高的生活搭子。你们接得住彼此的冷笑话，花钱和见面都顺其自然，沉默时也不尴尬，相处越久越轻松。","tips":[{"text":"如果头三次见面就总要找话题撑场、或觉得被对方审视，大概率后续会很累。","title":"挑人先看聊天体感"},{"text":"平时可以各忙各的，但遇到异地、消费观这类关键议题，还是要趁早摊开聊清。","title":"小事随性大事对齐"},{"text":"你不爱计较，但遇到真正踩到雷区的事，及时说明白比自己闷着退场更省心。","title":"别把随和当没底线"}],"title":"松弛同频型搭子"},{"descriptor":"把在乎摆在明面，情绪接得住","id":"warm-devoted","profile":{"certainty":60,"closeness":80,"spark":68,"spending":74,"warmth":84},"quote":"喜欢不必藏着，被回应才算安心。","summary":"你很吃外显的偏爱和热乎的回应，合拍的伴侣通常是藏不住心意的人。对方愿意陪你分享碎事、记得你的小习惯，在你委屈时先哄人再讲道理，让关系始终有温度。","tips":[{"text":"习惯让你猜、一吵架就玩消失的人最消耗你，前期察觉到别指望靠耐心感化。","title":"避开闷葫芦和冷暴力"},{"text":"除了看对方舍不舍得哄你，也看看三个月后，对方在平淡日常里是否依然有回应。","title":"区分热恋与长久稳定"},{"text":"黏在一起很甜，但各自保留一两项独立爱好，能让热情烧得更久而不互相透支。","title":"互相留一点充电角"}],"title":"直球热忱型恋人"},{"descriptor":"边界干净，各有世界又彼此欣赏","id":"clear-equal","profile":{"certainty":66,"closeness":22,"spark":68,"spending":24,"warmth":24},"quote":"各自站得稳，才配并肩走更远。","summary":"你容易被有主见、有能力的人吸引，也看重关系里的清爽边界。合拍的伴侣不靠绑架维系感情，账目和分寸拎得清，平时各自专注成长，碰头时又能聊到深处。","tips":[{"text":"留意对方如何看待你的独处时间和职业选择，真正对等的人不会拿依赖当筹码。","title":"看重对方的分寸感"},{"text":"你习惯自己扛事，但适度让对方帮一次小忙，反而能让亲密感自然往前走一步。","title":"偶尔放下理智示弱"},{"text":"需要独自消化情绪时，提前说一句“我缓半小时再聊”，能省去很多误会。","title":"别把冷静变成疏离"}],"title":"清醒对等型同路人"},{"descriptor":"不靠轰烈起头，越处越觉得踏实","id":"slow-gentle","profile":{"certainty":72,"closeness":74,"spark":22,"spending":48,"warmth":76},"quote":"慢一点没关系，留到最后才见真心。","summary":"你不太信一见钟情的滤镜，心门是靠一件件小事慢慢敲开的。合拍的伴侣往往温和有耐心，不催你立刻表态，却能用稳定的陪伴、细致的照顾把安全感一点点攒满。","tips":[{"text":"遇到节奏太急、认识几天就逼你定关系的推进型对象，放慢脚步看看对方耐性。","title":"给慢热留出观察期"},{"text":"虽然你慢热，但对有好感的人偶尔主动约一次饭，能让同样温和的人有底气靠近。","title":"及时释放正向信号"},{"text":"细水长流是互相照顾，不是单方面迁就；小不满趁早温和说开，感情才不会发闷。","title":"别委屈自己硬撑"}],"title":"慢热细水型守候者"},{"descriptor":"聊天接得住梗，日常从不无聊","id":"playful-spark","profile":{"certainty":28,"closeness":62,"spark":84,"spending":76,"warmth":60},"quote":"日子本来平淡，我想和有趣的人过。","summary":"你需要关系里有亮色和新鲜感，合拍的伴侣大多眼里有光、点子多，愿意和你一起探新店、说走就走。对方不必刻板守规矩，只要和你玩得到一块，平凡日子也能过出意思。","tips":[{"text":"好玩的人很容易让人上头，但也要看他玩完之后，能不能一起面对账单和琐事。","title":"看有趣背后的责任心"},{"text":"都爱体验新鲜事很开心，提前约定每月玩乐预算，能避免后期为花钱拌嘴。","title":"提前聊清消费节奏"},{"text":"不必每次都靠长途旅行维持心动，周三晚上换条没走过的路散步也管用。","title":"把新鲜感放进日常"}],"title":"鲜活玩伴型心动者"},{"descriptor":"少说空话，懂分寸也给得起空间","id":"quiet-anchor","profile":{"certainty":66,"closeness":24,"spark":26,"spending":28,"warmth":26},"quote":"少点热闹表演，多点心照不宣。","summary":"你偏爱安静、低消耗的亲密关系，合拍的伴侣多半性格沉静、不爱演戏。你们不需要天天黏着证明爱意，但彼此心里有数、遇事能商量，各自安好又互相托底。","tips":[{"text":"动不动试探真心、要求秒回的关系会迅速抽干你，选人优先看情绪稳不稳。","title":"远离高情绪内耗局"},{"text":"都很安静时容易越走越淡，约定每周一起吃一顿不看手机的饭，关系会更稳。","title":"保留固定连接点"},{"text":"哪怕不习惯说肉麻话，顺口夸一句“今天多亏有你”，就能让对方心里暖很久。","title":"把认可偶尔说出口"}],"title":"克制留白型知己"},{"descriptor":"既能算清柴米，也肯留一点浪漫","id":"romantic-planner","profile":{"certainty":78,"closeness":68,"spark":56,"spending":78,"warmth":62},"quote":"踏实过日子，顺手把浪漫也留住。","summary":"你期待的伴侣既有落地过日子的本事，也没丢掉对生活的热情。对方会和你认真盘算未来，也记得在纪念日订好想吃的馆子，把安稳和仪式感揉进同一段日子里。","tips":[{"text":"一起逛一次家居店或规划一次周末出游，很快就能看出对方是不是同频的生活家。","title":"看重行动力与审美同频"},{"text":"既要稳重又要浪漫的人不多，看准大方向契合，小仪式感完全可以两个人一起养出来。","title":"别把标准拉成完美主义"},{"text":"大钱一起做好规划，小钱留出一笔“快乐基金”，既踏实又不会觉得日子抠搜。","title":"让预算为开心服务"}],"title":"务实造梦型生活家"}],"revision":"7afb4fb3128d0f00","secondCover":"example","subtitle":"嘴上挑的是条件，处下来不累的才叫合适。18道日常题，梳理你的5维恋爱期待与合拍画像。","theme":"cream-editorial","title":"正缘特征与恋爱期待自测"}</script>
+  <script>// The buyer page and the seller's cover sheets run the same scoring and chart code.
+function createReport(config) {
+  "use strict";
+  const svgNamespace = "http://www.w3.org/2000/svg";
+  const usesRadar = config.mode === "quiz" &&
+    (config.chart ? config.chart === "radar" : config.theme === "dark-radar");
+
+  function calculateScores(answers) {
+    return Object.fromEntries(config.dimensions.map(({ id }) => {
+      let lower = 0;
+      let upper = 0;
+      let actual = 0;
+      for (const [index, question] of config.questions.entries()) {
+        const values = question.choices.map(choice => choice.scores[id] ?? 0);
+        lower += Math.min(...values);
+        upper += Math.max(...values);
+        actual += values[answers[index]];
+      }
+      return [id, Math.round(100 * (actual - lower) / (upper - lower))];
+    }));
+  }
+
+  function rankedResults(scores) {
+    return config.results
+      .map((result, index) => ({
+        result, index,
+        distance: config.dimensions.reduce((sum, { id }) => sum + (scores[id] - result.profile[id]) ** 2, 0),
+      }))
+      .sort((a, b) => a.distance - b.distance || a.index - b.index)
+      .map(item => item.result);
+  }
+
+  function exampleChoices() {
+    return config.questions.map(({ choices }, i) =>
+      config.exampleAnswers ? config.exampleAnswers.charCodeAt(i) - 65 : i % choices.length);
+  }
+
+  function evaluate(answers = exampleChoices()) {
+    const scores = calculateScores(answers);
+    const [result, nextResult] = rankedResults(scores);
+    return { scores, result, nextResult };
+  }
+
+  function svg(tag, attributes = {}) {
+    const element = document.createElementNS(svgNamespace, tag);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    return element;
+  }
+
+  function radar(scores) {
+    const chart = svg("svg", { viewBox: "0 0 380 250", class: "radar" });
+    chart.setAttribute("role", "img");
+    chart.setAttribute("aria-label", "各维度分布雷达图，下方提供文字分数");
+
+    const angle = i => -Math.PI / 2 + i * 2 * Math.PI / config.dimensions.length;
+    const point = (i, radius) => [
+      190 + Math.cos(angle(i)) * radius,
+      125 + Math.sin(angle(i)) * radius,
+    ];
+    const polygon = radii => radii.map((radius, i) => point(i, radius).join(",")).join(" ");
+    for (const level of [30, 57, 84]) {
+      chart.append(svg("polygon", {
+        points: polygon(config.dimensions.map(() => level)),
+        fill: "none", stroke: "currentColor", "stroke-opacity": ".28",
+      }));
+    }
+    config.dimensions.forEach((dimension, index) => {
+      const [x, y] = point(index, 84);
+      chart.append(svg("line", {
+        x1: 190, y1: 125, x2: x, y2: y, stroke: "currentColor", "stroke-opacity": ".29",
+      }));
+      const [lx, ly] = point(index, 104);
+      const label = svg("text", {
+        x: lx, y: ly, "text-anchor": "middle", "dominant-baseline": "middle",
+        fill: "currentColor", "font-size": "12",
+      });
+      label.textContent = dimension.label;
+      chart.append(label);
+    });
+    chart.append(svg("polygon", {
+      points: polygon(config.dimensions.map(dimension => scores[dimension.id] * .84)),
+      fill: "currentColor", "fill-opacity": ".26", stroke: "currentColor", "stroke-width": "2",
+    }));
+    return chart;
+  }
+
+  return { evaluate, radar, usesRadar };
+}
+
+(() => {
+  "use strict";
+
+  const config = JSON.parse(document.getElementById("studio-data").textContent);
+  const app = document.getElementById("app");
+  const coverArtwork = document.getElementById("cover-artwork");
+  const photoMode = config.mode === "photo";
+  const questionCount = config.questions.length;
+  const storageKey = "xhs-test-studio:" + config.id + ":" + config.revision;
+  const report = createReport(config);
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(storageKey)) || {};
+  } catch {
+    // Local-file and private browser storage may be unavailable.
+  }
+  const answers = config.questions.map((question, index) => {
+    const value = Array.isArray(saved.answers) ? saved.answers[index] : null;
+    return Number.isInteger(value) && value >= 0 && value < question.choices.length ? value : null;
+  });
+  let streak = answers.indexOf(null);
+  if (streak < 0) streak = questionCount;
+  let position = streak;
+  let unlocked = saved.unlocked === true;
+  let photo = null;
+  let posterURL = null;
+
+  function remember() {
+    const canKeepAnswers = !photoMode || answers.every(answer => answer !== null);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        unlocked,
+        answers: canKeepAnswers ? answers : [],
+      }));
+    } catch {
+      // The current session still works when storage is disabled.
+    }
+  }
+
+  function node(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function button(label, className, action) {
+    const control = node("button", className, label);
+    control.type = "button";
+    control.addEventListener("click", action);
+    return control;
+  }
+
+  function mount(view, screen, focus = true) {
+    if (posterURL) URL.revokeObjectURL(posterURL);
+    posterURL = null;
+    app.dataset.view = view;
+    app.replaceChildren(screen);
+    if (!focus) return;
+    window.scrollTo(0, 0);
+    const heading = screen.querySelector("h1");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
+
+  function palette(colors, name) {
+    const swatches = node("div", "palette");
+    swatches.setAttribute("role", "img");
+    swatches.setAttribute("aria-label", name + " " + colors.join("、"));
+    for (const color of colors) {
+      const block = node("span");
+      block.style.setProperty("--swatch", color);
+      swatches.append(block);
+    }
+    return swatches;
+  }
+
+  function startScreen(showFocus = true) {
+    const view = node("section", "screen opening");
+    const hero = node("div", "hero");
+    if (coverArtwork || photoMode) {
+      const art = node("div", "hero-art");
+      if (coverArtwork) {
+        coverArtwork.hidden = false;
+        art.append(coverArtwork);
+      } else {
+        art.append(palette(config.results[0].palette, "色卡示例"));
+      }
+      hero.append(art);
+    }
+    const heading = node("div", "hero-heading");
+    heading.append(
+      node("h1", "hero-title", config.title),
+      node("p", "lead", config.subtitle),
+      node("p", "meta", questionCount + (photoMode ? " 组色布对比" : " 道题") + " · " + config.results.length + " 种结果"),
+    );
+    hero.append(heading);
+    view.append(hero);
+
+    const form = node("form", "access");
+    form.noValidate = true;
+    const field = node("div", "field");
+    const label = node("label", "", "输入通用授权码");
+    label.htmlFor = "access-code";
+    const input = node("input");
+    input.id = "access-code";
+    input.type = "text";
+    input.name = "access-code";
+    input.autocomplete = "off";
+    input.autocapitalize = "characters";
+    input.spellcheck = false;
+    input.maxLength = 40;
+    input.placeholder = "在订单发货信息中查看";
+    const error = node("p", "error");
+    error.id = "access-error";
+    error.setAttribute("role", "status");
+    input.setAttribute("aria-describedby", error.id);
+    field.append(label, input, error);
+    const submit = node("button", "primary", "解锁测试");
+    submit.type = "submit";
+    form.append(field, submit);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (input.value.trim().toUpperCase() !== config.accessCode) {
+        input.setAttribute("aria-invalid", "true");
+        error.textContent = "口令不匹配，请核对订单中的通用码。";
+        input.focus();
+        return;
+      }
+      unlocked = true;
+      remember();
+      continueTest();
+    });
+    hero.append(form);
+    mount("locked", view, showFocus);
+  }
+
+  function continueTest(showFocus = true) {
+    if (!unlocked) return startScreen(showFocus);
+    if (position >= questionCount) return resultScreen(false, showFocus);
+    if (photoMode && !photo) return photoScreen(showFocus);
+    return questionScreen(showFocus);
+  }
+
+  async function loadPortrait(file) {
+    if (!file) throw new Error("请先选择一张照片。");
+    if (!/\.(jpe?g|png|webp)$/i.test(file.name) && !/^image\/(jpeg|png|webp)$/.test(file.type)) {
+      throw new Error("请选择 JPEG、PNG 或 WebP 照片。");
+    }
+    if (file.size > 16 * 1024 * 1024) throw new Error("照片超过 16 MB，请换一张较小的照片。");
+    const url = URL.createObjectURL(file);
+    try {
+      const source = new Image();
+      await new Promise((resolve, reject) => {
+        source.onload = resolve;
+        source.onerror = () => reject(new Error("浏览器无法读取这张照片，请换一张。"));
+        source.src = url;
+      });
+      const canvas = node("canvas");
+      const ratio = Math.min(1, 900 / Math.max(source.naturalWidth, source.naturalHeight));
+      canvas.width = Math.max(1, Math.round(source.naturalWidth * ratio));
+      canvas.height = Math.max(1, Math.round(source.naturalHeight * ratio));
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("当前浏览器无法处理照片，请用系统浏览器打开。");
+      context.fillStyle = "#e6dfd8";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(source, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", .88);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  function photoScreen(showFocus) {
+    const view = node("section", "screen");
+    const card = node("div", "card");
+    const input = node("input", "photo-input");
+    input.type = "file";
+    input.id = "portrait";
+    input.accept = "image/jpeg,image/png,image/webp";
+    const label = node("label", "", "从相册选择照片");
+    label.htmlFor = input.id;
+    const message = node("p", "error");
+    message.setAttribute("aria-live", "polite");
+    const thumbnail = node("img", "portrait-preview");
+    thumbnail.alt = "选择的自拍预览";
+    thumbnail.hidden = true;
+    const next = button("开始色布对比", "primary", () => questionScreen());
+    next.disabled = true;
+    let selection = 0;
+    input.addEventListener("change", async () => {
+      const current = ++selection;
+      next.disabled = true;
+      thumbnail.hidden = true;
+      thumbnail.removeAttribute("src");
+      message.textContent = "";
+      photo = null;
+      if (!input.files.length) return;
+      try {
+        const portrait = await loadPortrait(input.files[0]);
+        if (current !== selection) return;
+        photo = portrait;
+        thumbnail.src = photo;
+        thumbnail.hidden = false;
+        next.disabled = false;
+      } catch (error) {
+        if (current === selection) message.textContent = error.message;
+      }
+    });
+    card.append(label, input, message, thumbnail, next);
+    view.append(
+      node("h1", "question", "选一张自然光下的正脸照"),
+      node("p", "lead", "关闭滤镜和美颜。照片只用于当前页面的色布对比。"),
+      card,
+    );
+    if (config.preview) view.append(button("预览演示结果", "secondary", () => resultScreen(true)));
+    mount("photo", view, showFocus);
+  }
+
+  function questionScreen(showFocus = true) {
+    const question = config.questions[position];
+    const view = node("section", "screen");
+    const row = node("div", "progress-row");
+    const back = button("← 上一题", "secondary", () => {
+      position -= 1;
+      questionScreen();
+    });
+    back.disabled = position === 0;
+    const number = node("span", "counter", "第 " + (position + 1) + " / " + questionCount + (photoMode ? " 组" : " 题"));
+    row.append(back, number);
+    const progress = node("progress");
+    progress.max = questionCount;
+    progress.value = position + 1;
+    progress.setAttribute("aria-label", "当前测试进度");
+    const options = node("div", photoMode ? "choices photo-layout" : "choices");
+    question.choices.forEach((choice, index) => {
+      const option = button("", photoMode ? "choice photo-choice" : "choice", () => {
+        answers[position] = index;
+        position += 1;
+        remember();
+        continueTest();
+      });
+      option.setAttribute("aria-pressed", String(answers[position] === index));
+      if (photoMode) {
+        const drape = node("div", "drape");
+        drape.style.setProperty("--swatch", choice.color);
+        const image = node("img");
+        image.src = photo;
+        image.alt = "";
+        drape.append(image);
+        option.append(drape, node("span", "", choice.label));
+      } else {
+        const letter = node("span", "option-index", String.fromCharCode(65 + index));
+        letter.setAttribute("aria-hidden", "true");
+        option.append(letter, node("span", "", choice.label));
+      }
+      options.append(option);
+    });
+    const heading = node("div", "question-heading");
+    heading.append(node("h1", "question", question.prompt));
+    view.append(row, progress, heading, options);
+    if (config.preview) view.append(button("预览演示结果", "secondary demo-action", () => resultScreen(true)));
+    mount("question", view, showFocus);
+  }
+
+  function scoreBars(scores) {
+    const list = node("div", "axis-list");
+    for (const { id, label, low, high } of config.dimensions) {
+      const axis = node("div", "axis");
+      const title = node("div", "axis-row");
+      title.append(node("strong", "", label), node("span", "", scores[id] + " / 100"));
+      const track = node("div", "axis-track");
+      track.setAttribute("aria-hidden", "true");
+      track.style.setProperty("--score", scores[id] + "%");
+      const ends = node("div", "axis-row");
+      ends.append(node("span", "", low), node("span", "", high));
+      axis.append(title, track, ends);
+      list.append(axis);
+    }
+    return list;
+  }
+
+  function resultScreen(preview, showFocus = true) {
+    const { scores, result, nextResult } = report.evaluate(preview ? undefined : answers);
+    const view = node("section", "screen");
+    const intro = node("div", "report-intro");
+    intro.append(
+      node("p", "kicker", preview ? "演示报告 · 示例答案" : photoMode ? "你的主季型" : "你的匹配结果"),
+      node("h1", "report-title", result.title),
+      node("p", "kicker", result.descriptor),
+      node("p", "quote", "「" + result.quote + "」"),
+      node("p", "lead", result.summary),
+    );
+    view.append(intro);
+    if (photoMode) {
+      const colors = node("section", "card");
+      colors.append(
+        node("h2", "section-title", "推荐色"), palette(result.palette, "推荐色"),
+        node("h2", "section-title", "慎用色"), palette(result.avoid, "慎用色"),
+        node("p", "lead", "第二适合型 · " + nextResult.title),
+      );
+      view.append(colors);
+    }
+    const chart = node("section", "card report-chart");
+    chart.append(node("h2", "", photoMode ? "三轴对比结果" : "维度分布"));
+    if (report.usesRadar) chart.append(report.radar(scores));
+    chart.append(scoreBars(scores));
+    view.append(chart);
+
+    const advice = node("section", "card");
+    advice.append(node("h2", "section-title", "可以试试"));
+    for (const tip of result.tips) {
+      const item = node("div", "tip");
+      item.append(node("h3", "", tip.title), node("p", "", tip.text));
+      advice.append(item);
+    }
+    view.append(advice);
+
+    const actions = node("div", "controls");
+    const poster = node("section", "card");
+    poster.hidden = true;
+    const posterButton = button("生成可保存的海报", "primary", () => makePoster(result, scores, posterButton, poster, preview));
+    posterButton.id = "make-poster";
+    const reset = preview
+      ? button("返回答题", "secondary", () => continueTest())
+      : button("重新测试", "secondary", () => {
+        answers.fill(null);
+        position = 0;
+        photo = null;
+        remember();
+        continueTest();
+      });
+    actions.append(posterButton, poster, reset);
+    view.append(actions);
+    mount("result", view, showFocus);
+  }
+
+  function wrapText(context, value, maxWidth) {
+    const lines = [];
+    let current = "";
+    const tokens = value.match(/[A-Za-z0-9]+|./gu) || [];
+    for (const token of tokens) {
+      const parts = context.measureText(token).width > maxWidth ? Array.from(token) : [token];
+      for (const part of parts) {
+        if (current && context.measureText(current + part).width > maxWidth) {
+          lines.push(current.trim());
+          current = part.trimStart();
+        } else {
+          current += part;
+        }
+      }
+    }
+    if (current) lines.push(current.trim());
+    return lines;
+  }
+
+  function drawPoster(result, scores, preview) {
+    const canvas = node("canvas");
+    canvas.width = 1080;
+    canvas.height = 1440;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("当前浏览器无法绘制海报，请在系统浏览器中重试。");
+    const styles = getComputedStyle(document.documentElement);
+    const color = name => styles.getPropertyValue("--" + name).trim();
+    const serif = color("display");
+    const sans = color("body");
+    const paper = color("paper");
+    const tint = color("paper-detail");
+    const ink = color("paper-ink");
+    const accent = color("paper-accent");
+    const stroke = color("paper-line");
+    const left = 98;
+    const right = 982;
+    const width = right - left;
+    const dimensions = config.dimensions;
+
+    const background = ctx.createLinearGradient(0, 0, 1080, 1440);
+    background.addColorStop(0, paper);
+    background.addColorStop(.75, paper);
+    background.addColorStop(1, tint);
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, 1080, 1440);
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, 0, 17, 1440);
+    ctx.textBaseline = "top";
+    ctx.lineWidth = 2;
+
+    const rule = y => {
+      ctx.strokeStyle = stroke;
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+    };
+    const print = (value, y, size, paint, family = sans, weight = 500, spacing = 1.3) => {
+      ctx.font = String(weight) + " " + size + "px " + family;
+      ctx.fillStyle = paint;
+      const lines = wrapText(ctx, value, width);
+      lines.forEach((line, index) => ctx.fillText(line, left, y + index * size * spacing));
+      return y + lines.length * size * spacing;
+    };
+
+    let y = print(config.title, 88, 32, accent, sans, 650);
+    rule(y + 14);
+    y = print(preview ? "示例结果" : photoMode ? "你的主季型" : "你的结果档案", y + 42, 28, accent);
+    y = print(result.title, y + 12, 90, ink, serif, 700, 1.15);
+    y = print(result.descriptor, y + 14, 33, accent);
+    y = print("「" + result.quote + "」", y + 38, 42, ink, serif, 700);
+    y += 36;
+
+    if (photoMode) {
+      y = print("推荐色卡", y, 29, accent);
+      const gap = 12;
+      const swatchWidth = (width - (result.palette.length - 1) * gap) / result.palette.length;
+      result.palette.forEach((swatch, index) => {
+        ctx.fillStyle = swatch;
+        ctx.fillRect(left + index * (swatchWidth + gap), y + 8, swatchWidth, 104);
+      });
+      y += 145;
+    }
+
+    if (report.usesRadar) {
+      const panelTop = y;
+      const centerX = left + 244;
+      const centerY = panelTop + 235;
+      const radius = 154;
+      const angle = i => -Math.PI / 2 + i * 2 * Math.PI / dimensions.length;
+      const mark = (i, scale) => [centerX + radius * Math.cos(angle(i)) * scale, centerY + radius * Math.sin(angle(i)) * scale];
+      const polygon = scales => {
+        ctx.beginPath();
+        scales.forEach((scale, i) => {
+          const point = mark(i, scale);
+          if (i === 0) ctx.moveTo(...point);
+          else ctx.lineTo(...point);
+        });
+        ctx.closePath();
+      };
+      ctx.fillStyle = tint;
+      ctx.fillRect(left, panelTop, width, 440);
+      ctx.strokeStyle = stroke;
+      for (const level of [.34, .67, 1]) {
+        polygon(dimensions.map(() => level));
+        ctx.stroke();
+      }
+      for (const [index] of dimensions.entries()) {
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.lineTo(...mark(index, 1));
+        ctx.stroke();
+      }
+      polygon(dimensions.map(({ id }) => scores[id] / 100));
+      ctx.save();
+      ctx.globalAlpha = .23;
+      ctx.fillStyle = accent;
+      ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.font = "700 26px " + sans;
+      ctx.fillStyle = accent;
+      ctx.fillText("维度分布", left + 505, panelTop + 34);
+      for (const [i, {id, label}] of dimensions.entries()) {
+        const row = panelTop + 86 + i * 45;
+        ctx.font = "600 25px " + sans;
+        ctx.fillStyle = ink;
+        ctx.fillText(label, left + 505, row);
+        const number = String(scores[id]);
+        ctx.fillText(number, right - 36 - ctx.measureText(number).width, row);
+      }
+    } else {
+      rule(y);
+      y = print(photoMode ? "三轴对比" : "维度分布", y + 18, 29, accent);
+      for (const { id, label } of dimensions) {
+        ctx.font = "600 27px " + sans;
+        ctx.fillStyle = ink;
+        ctx.fillText(label, left, y);
+        const number = scores[id] + " / 100";
+        ctx.fillText(number, right - ctx.measureText(number).width, y);
+        ctx.fillStyle = tint;
+        ctx.fillRect(left, y + 37, width, 6);
+        ctx.fillStyle = accent;
+        ctx.fillRect(left, y + 37, width * scores[id] / 100, 6);
+        y += 62;
+      }
+    }
+
+    rule(1283);
+    print("仅供趣味娱乐与自我探索参考。", 1310, 26, ink);
+    return canvas;
+  }
+
+  async function makePoster(result, scores, control, target, preview) {
+    control.disabled = true;
+    try {
+      const canvas = drawPoster(result, scores, preview);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      if (!target.isConnected) return;
+      if (posterURL) URL.revokeObjectURL(posterURL);
+      posterURL = blob ? URL.createObjectURL(blob) : null;
+      const href = posterURL || canvas.toDataURL("image/png");
+      const previewImage = node("img", "poster-img");
+      previewImage.src = href;
+      previewImage.alt = result.title + " 的结果海报";
+      const download = node("a", "primary", "下载 PNG");
+      download.href = href;
+      download.download = config.id + "-result.png";
+      target.replaceChildren(
+        node("p", "lead", "可长按图片保存，也可点击下载 PNG。"),
+        previewImage,
+        download,
+      );
+      target.hidden = false;
+      previewImage.addEventListener("load", () => {
+        if (target.isConnected) target.scrollIntoView({ block: "nearest" });
+      }, { once: true });
+    } catch (error) {
+      target.replaceChildren(node("p", "error", error.message || "海报生成失败，请重试。"));
+      target.hidden = false;
+    } finally {
+      control.disabled = false;
+    }
+  }
+
+  continueTest(false);
+})();
+</script>
+</body>
+</html>
